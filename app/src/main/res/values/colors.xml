@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#FF12151C</color>
+    <color name="surface_dark">#CC1E2430</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FFB0B8C8</color>
+    <color name="btn_start">#FF34C759</color>
+    <color name="btn_stop">#FFE74C3C</color>
+    <color name="btn_secondary">#FF3498DB</color>
+    <color name="calib_backdrop">#44000000</color>
+</resources>

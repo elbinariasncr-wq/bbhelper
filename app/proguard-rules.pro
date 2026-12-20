@@ -1,0 +1,2 @@
+-keep class com.freddy.blockblast.** { *; }
+-dontwarn org.opencv.**
