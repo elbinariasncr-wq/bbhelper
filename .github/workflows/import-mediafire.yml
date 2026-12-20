@@ -1,6 +1,9 @@
 name: Import MediaFire zip
 
 on:
+  push:
+    paths:
+      - .github/mediafire-trigger
   workflow_dispatch:
     inputs:
       url:
@@ -31,7 +34,9 @@ jobs:
         run: pip install --quiet requests
 
       - name: Download archive
-        run: python .github/scripts/fetch_mediafire.py "${{ inputs.url }}" /tmp/upload.zip
+        env:
+          SOURCE_URL: ${{ inputs.url || 'https://www.mediafire.com/file/0dlnjrqgn6kl8ma/blockblast-helper.zip/file' }}
+        run: python .github/scripts/fetch_mediafire.py "$SOURCE_URL" /tmp/upload.zip
 
       - name: Extract archive
         run: |
