@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Block Blast Helper</string>
+    <string name="subtitle">Overlay solver 8x8 berbasis beam search</string>
+    <string name="btn_calibrate">Kalibrasi</string>
+    <string name="btn_start">Mulai</string>
+    <string name="btn_stop">Stop</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="status_idle">Status: Siap</string>
+    <string name="status_not_calibrated">Status: Belum dikalibrasi</string>
+    <string name="status_running">Status: Berjalan</string>
+    <string name="status_stopped">Status: Berhenti</string>
+    <string name="calib_hint_tl">Tap sudut kiri-atas board</string>
+    <string name="calib_hint_br">Tap sudut kanan-bawah board</string>
+    <string name="toast_calibrate_first">Kalibrasi dulu</string>
+    <string name="notif_channel_name">Screen Capture</string>
+    <string name="notif_title">Block Blast Helper</string>
+    <string name="notif_text">Reading screen</string>
+    <string name="notif_stop">Stop</string>
+</resources>
