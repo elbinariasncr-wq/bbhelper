@@ -1,0 +1,64 @@
+name: Import MediaFire zip
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Public MediaFire file page URL
+        required: false
+        default: https://www.mediafire.com/file/0dlnjrqgn6kl8ma/blockblast-helper.zip/file
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-mediafire
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install downloader deps
+        run: pip install --quiet requests
+
+      - name: Download archive
+        run: python .github/scripts/fetch_mediafire.py "${{ inputs.url }}" /tmp/upload.zip
+
+      - name: Extract archive
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/unpacked && mkdir -p /tmp/unpacked
+          unzip -q -o /tmp/upload.zip -d /tmp/unpacked
+          rm -rf /tmp/unpacked/__MACOSX
+          # Drop VCS metadata and generated build output, keep everything else.
+          find /tmp/unpacked \( -name '.git' -o -name '.gradle' -o -name 'build' \) -prune -exec rm -rf {} +
+          du -sh /tmp/unpacked
+          find /tmp/unpacked -type f -printf '%10s  %P\n' | sort -k2 | head -n 400
+
+      - name: Copy into repository
+        run: |
+          set -euo pipefail
+          cp -a /tmp/unpacked/. .
+          find . -path ./.git -prune -o -type f -size +90M -print
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "Import blockblast-helper.zip from MediaFire"
+          git push origin HEAD:${{ github.ref_name }}
